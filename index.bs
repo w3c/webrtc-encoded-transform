@@ -182,7 +182,8 @@ The <dfn abstract-op>writeEncodedData</dfn> algorithm is given an {{RTCRtpScript
 1. Set |transformer|.`[[lastReceivedFrameCounter]]` to |frame|.`[[counter]]`.
 1. Let |data| be |frame|.`[[data]]`.
 1. Let |serializedFrame| be [$StructuredSerializeWithTransfer$](|frame|, « |data| »).
-1. Let |frameCopy| be [$StructuredDeserializeWithTransfer$](|serializedFrame|, |frame|'s [=relevant realm=]).
+1. Let |frameRecord| be [$StructuredDeserializeWithTransfer$](|serializedFrame|, |frame|'s [=relevant realm=]).
+1. Let |frameCopy| be |frameRecord|.`[[Deserialized]]`.
 1. Let |processedFrame| be |frameCopy|'s underlying [=encoded frame=].
 1. [=In parallel=], [=queue/enqueue=] |processedFrame| onto |transformer|.{{[[frameSource]]}}.[=[[processedFramesQueue]]=].
 1. Return [=a promise resolved with=] undefined.
@@ -981,7 +982,8 @@ The <dfn constructor for="RTCRtpScriptTransform" lt="RTCRtpScriptTransform(worke
 1. Let |serializedOptions| be the result of [$StructuredSerializeWithTransfer$](|options|, |transfer|).
 1. [=Queue a global task=] on the DOM manipulation [=task source=] with |worker|'s
     {{WorkerGlobalScope}} to run the following steps:
-    1. Let |transformerOptions| be the result of [$StructuredDeserializeWithTransfer$](|serializedOptions|, the current Realm).
+    1. Let |optionsRecord| be the result of [$StructuredDeserializeWithTransfer$](|serializedOptions|, the current Realm).
+    1. Let |transformerOptions| be |optionsRecord|.`[[Deserialized]]`.
     1. Let |transformer| be the result of [=RTCRtpScriptTransformer/creating=] a
         {{RTCRtpScriptTransformer}} with |transformerOptions|.
     1. [=Fire an event=] named <dfn event for="DedicatedWorkerGlobalScope">rtctransform</dfn> using {{RTCTransformEvent}} with {{RTCTransformEvent/transformer}} set to |transformer| on |transformer|’s [=relevant global object=].

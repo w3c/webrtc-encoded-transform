@@ -589,7 +589,6 @@ interface RTCEncodedVideoFrame {
         <dfn for="RTCEncodedVideoFrame" method>constructor()</dfn>
     </dt>
     <dd>
-        <p>
             Creates a new {{RTCEncodedVideoFrame}} from the given |originalFrame| and
             |options|.`[metadata]`. The newly created frame is completely independent of
             |originalFrame|, with its `[[data]]` being a deep copy of |originalFrame|.`[[data]]`.
@@ -603,8 +602,6 @@ interface RTCEncodedVideoFrame {
             1. Let `[[metadata]]` represent the metadata associated with this newly constructed frame.
                 1. For each {`[[key]]`,`[[value]]`} pair of |originalFrame|.`[[getMetadata()]]`, set `[[metadata]]`.`[[key]]` to a deep copy of `[[value]]`.
                 1. For each {`[[key]]`,`[[value]]`} pair of |options|.`[metadata]`, set `[[metadata]]`.`[[key]]` to a deep copy of `[[value]]`.
-
-        </p>
     </dd>
 </dl>
 
@@ -755,7 +752,6 @@ dictionary RTCEncodedAudioFrameMetadata : RTCEncodedFrameMetadata {
         <dfn dict-member>audioLevel</dfn> <span class="idlMemberType">double</span>
     </dt>
     <dd>
-        <p>
             The audio level of this frame. The value is between 0..1 (linear), 
             where 1.0 represents 0 dBov, 0 represents silence, and 0.5 represents
             approximately 6 dBSPL change in the sound pressure level from 0 dBov.
@@ -776,7 +772,6 @@ dictionary RTCEncodedAudioFrameMetadata : RTCEncodedFrameMetadata {
             If the frame comes from a locally sourced track, the level MUST be
             taken directly from the source and used as input to generate a value
             for the [[!RFC6464]] header extension, if negotiated.
-        </p>
     </dd>
 </dl>
 
@@ -800,7 +795,6 @@ interface RTCEncodedAudioFrame {
         <dfn for="RTCEncodedAudioFrame" method>constructor()</dfn>
     </dt>
     <dd>
-        <p>
             Creates a new {{RTCEncodedAudioFrame}} from the given |originalFrame| and
             |options|.`[metadata]`. The newly created frame is completely independent of
             |originalFrame|, with its `[[data]]` being a deep copy of |originalFrame|.`[[data]]`.
@@ -813,8 +807,6 @@ interface RTCEncodedAudioFrame {
             1. Let `[[metadata]]` represent the metadata associated with this newly constructed frame.
                 1. For each {`[[key]]`,`[[value]]`} pair of |originalFrame|.`[[getMetadata()]]`, set `[[metadata]]`.`[[key]]` to a deep copy of `[[value]]`.
                 1. For each {`[[key]]`,`[[value]]`} pair of |options|.`[metadata]`, set `[[metadata]]`.`[[key]]` to a deep copy of `[[value]]`.
-
-        </p>
     </dd>
 </dl>
 

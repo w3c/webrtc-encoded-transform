@@ -210,14 +210,14 @@ return [=this=].`[[transform]]`. The setter steps are:
 1. Let |transform| be the argument to the setter.
 1. Let |transceiver| be the {{RTCRtpTransceiver}} associated to [=this=].
 1. If |transform|.`[[useSFrame]]` is true, run the following steps:
-    1. If |transceiver|.`[[useSFrame]]` is false, throw a {{InvalidModificationError}} and abort these steps.
+    1. If |transceiver|.`[[useSFrame]]` is false, throw an {{InvalidModificationError}} and abort these steps.
     1. Otherwise, if |transceiver|.`[[useSFrame]]` is undefined, run the following steps:
         1. Set |transceiver|.`[[useSFrame]]` to true.
         1. Enable SFrame RTP packetization for |transceiver|.
 1. Otherwise, run the following steps:
-    1. If |transceiver|.`[[useSFrame]]` is true, throw a {{InvalidModificationError}} and abort these steps.
+    1. If |transceiver|.`[[useSFrame]]` is true, throw an {{InvalidModificationError}} and abort these steps.
     1. Set |transceiver|.`[[useSFrame]]` to false.
-1. If |transform| is not null and |transform|.`[[owner]]` is not null, throw a {{InvalidStateError}} and abort these steps.
+1. If |transform| is not null and |transform|.`[[owner]]` is not null, throw an {{InvalidStateError}} and abort these steps.
 1. Set |transform|.`[[owner]]` to [=this=].
 1. Let |oldTransform| be [=this=].`[[transform]]`.
 1. If |oldTransform| is not null, run |oldTransform|'s [$disassociation algorithm$].
@@ -1153,7 +1153,7 @@ The following event fires on an {{RTCRtpScriptTransformer}}:
 The steps that generate an event of type {{KeyFrameRequestEvent}} are as follows:
 
 When the [=encoder=] of an associated {{RTCRtpScriptTransformer}} |transformer| receives a keyframe request, for instance from an incoming RTCP Picture Loss Indication (PLI)
-or Full Intra Refresh (FIR), queue a task to perform the following steps:
+or Full Intra Request (FIR), queue a task to perform the following steps:
 
 1. Set |rid| to the RID of the appropriate layer, or undefined if the request is not for a specific layer.
 1. [=Fire an event=] named `keyframerequest` at |transformer| using {{KeyFrameRequestEvent}} with its {{Event/cancelable}} attribute initialized to "true", and with {{KeyFrameRequestEvent/rid}} set to |rid|.
@@ -1207,7 +1207,7 @@ The <dfn abstract-op>send request key frame algorithm</dfn>, given |promise| and
 1. If |depacketizer| does not belong to a video {{RTCRtpReceiver}}, reject |promise| with {{InvalidStateError}}, abort these steps.
 1. [=In parallel=], run the following steps:
     1. If sending a Full Intra Request (FIR) by |depacketizer|'s receiver is not deemed appropriate, [=resolve=] |promise| with undefined and abort these steps.
-        Section 4.3.1 of [[RFC5104]] provides guidelines of how and when it is appropriate to sending a Full Intra Request.
+        Section 4.3.1 of [[RFC5104]] provides guidelines on how and when it is appropriate to send a Full Intra Request.
     1. Generate a Full Intra Request (FIR) packet as defined in section 4.3.1 of [[RFC5104]] and send it through |depacketizer|'s receiver.
     1. [=Queue a task=] to [=resolve=] |promise| with undefined.
 
